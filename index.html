@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>ExKey ツール一覧</title>
+<style>
+:root{
+  --ink:#16213a;--sub:#5b6478;--line:#dfe4ee;--bg:#f5f7fb;--card:#fff;
+  --blue:#1d4ed8;--teal:#0f8a7e;
+  --r:14px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif;font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px 80px}
+header{text-align:center;padding:40px 0 18px}
+header h1{margin:0;font-size:34px;font-weight:800;letter-spacing:.04em}
+header p{margin:6px 0 0;color:var(--sub)}
+.tabs{display:flex;justify-content:center;gap:0;margin:22px auto 0;background:#e8ecf4;border-radius:999px;padding:4px;width:max-content}
+.tabs button{border:0;background:transparent;padding:9px 26px;border-radius:999px;font-weight:700;color:var(--sub);cursor:pointer}
+.tabs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(20,30,60,.12)}
+.tabs .n{font-weight:600;color:var(--sub);margin-left:6px;font-size:12px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:22px 0 6px}
+.search{flex:1;min-width:220px;position:relative}
+.search input{width:100%;padding:10px 14px 10px 38px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:17px;height:17px;stroke:var(--sub)}
+.btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 14px;cursor:pointer;font-weight:600;display:inline-flex;align-items:center;gap:6px;text-decoration:none;white-space:nowrap}
+.btn:hover{border-color:#b9c3d6}
+.btn.pri{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.pri:hover{background:#26345a}
+.btn.sm{padding:6px 11px;font-size:13px;border-radius:8px}
+.btn.danger{color:#b42318}
+.chk{display:flex;align-items:center;gap:6px;color:var(--sub);font-size:13px;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 13px;font-size:13px;cursor:pointer;color:var(--sub)}
+.chip.on{border-color:var(--ink);color:var(--ink);font-weight:700}
+section.cat{margin-top:34px}
+.cathead{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.cathead .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#fff}
+.cathead .ic svg{width:19px;height:19px;stroke:#fff}
+.cathead h2{margin:0;font-size:19px}
+.cathead .cnt{color:var(--sub);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:960px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.grid{grid-template-columns:1fr}header h1{font-size:26px}}
+.card{background:var(--card);border:1.5px solid var(--c);border-radius:var(--r);padding:18px 18px 14px;display:flex;flex-direction:column;cursor:pointer;transition:transform .12s,box-shadow .12s;position:relative}
+.card:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(20,30,60,.09)}
+.card.off{opacity:.62}
+.card .top{display:flex;align-items:center;gap:12px}
+.num{width:30px;height:30px;border-radius:50%;background:var(--c);color:#fff;font-weight:800;display:grid;place-items:center;font-size:14px;flex:none}
+.card .art{margin-left:auto;width:46px;height:46px;border-radius:12px;background:var(--cbg);display:grid;place-items:center}
+.card .art svg{width:26px;height:26px;stroke:var(--c)}
+.card h3{margin:12px 0 4px;font-size:16.5px;line-height:1.45;color:var(--c)}
+.card .sum{color:#39425a;font-size:13.5px;flex:1}
+.card .dots{border-top:1px dotted #c4cbda;margin:12px 0 10px;position:relative}
+.card .dots:after{content:"";position:absolute;left:50%;top:-3px;width:5px;height:5px;border-radius:50%;background:var(--c);transform:translateX(-50%)}
+.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tag{font-size:11.5px;padding:2px 8px;border-radius:6px;background:#eef1f6;color:var(--sub)}
+.tag.st{background:#fff4e5;color:#a15c00}
+.tag.st.ok{background:#e7f6ee;color:#137a43}
+.tag.lock{background:#fdecec;color:#a8323a}
+.user{display:flex;justify-content:flex-end;align-items:center;gap:8px;padding-top:14px;color:var(--sub);font-size:13px}
+.mlist{max-height:180px;overflow:auto;border:1px solid var(--line);border-radius:9px;padding:6px 10px;margin-top:8px}
+.mlist label{display:flex;align-items:center;gap:8px;font-weight:400;margin:4px 0}
+.mlist input{width:auto}
+table.mt{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
+table.mt td,table.mt th{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left}
+table.mt th{color:var(--sub);font-weight:600}
+.tag.auto{background:#eef2ff;color:#3346a8}
+.card .act{margin-left:auto}
+.empty{text-align:center;color:var(--sub);padding:60px 0}
+/* modal */
+.ov{position:fixed;inset:0;background:rgba(16,24,44,.45);display:flex;align-items:flex-start;justify-content:center;padding:40px 16px;overflow:auto;z-index:20}
+.modal{background:#fff;border-radius:16px;width:100%;max-width:640px;padding:26px 28px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.modal h2{margin:0 0 4px;font-size:21px}
+.modal .lead{color:var(--sub);margin:0 0 16px}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:8px 14px;margin:16px 0;font-size:13.5px}
+.kv dt{color:var(--sub)}
+.kv dd{margin:0;word-break:break-all}
+.box{background:#f5f7fb;border-radius:10px;padding:12px 14px;margin:12px 0;font-size:13.5px}
+.box b{display:block;margin-bottom:4px}
+.prompt{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;background:#0f172a;color:#e2e8f0;border-radius:8px;padding:10px 12px;white-space:pre-wrap;margin:8px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row.end{justify-content:flex-end;margin-top:18px}
+form label{display:block;font-weight:700;font-size:13px;margin:12px 0 4px}
+form label small{font-weight:400;color:var(--sub);margin-left:6px}
+form input,form select,form textarea{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:#fff}
+form textarea{min-height:70px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.seg{display:flex;gap:8px}
+.seg label{flex:1;margin:0;border:1px solid var(--line);border-radius:9px;padding:9px;text-align:center;cursor:pointer;font-weight:600}
+.seg input{display:none}
+.seg label.on{border-color:var(--ink);background:#f1f4fa}
+.login{max-width:380px;margin:12vh auto;background:#fff;border-radius:16px;padding:30px;box-shadow:0 10px 40px rgba(20,30,60,.08);text-align:center}
+.login input{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;margin:16px 0 10px;text-align:center}
+.err{color:#b42318;font-size:13px;min-height:18px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:10px;font-size:13.5px;z-index:40}
+.foot{color:var(--sub);font-size:12px;text-align:center;margin-top:50px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const API_URL="https://script.google.com/macros/s/AKfycbwP9HjkETm5zsX71eGyRZ7HCWywyWDD-LfOBP5m6DZ1yHjHKzv4DFl1tUr3PT6qXWpFUg/exec";
+const MOCK=API_URL.indexOf("__")===0;
+if(MOCK)window.S_TOKEN="mock";
+
+const NS="exkt_";
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const P=d=>'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>';
+const ICONS={
+  "クリエイティブ制作":'<rect x="3" y="4" width="18" height="14" rx="2"/><circle cx="9" cy="9" r="1.6"/><path d="M21 15l-5-5-8 8"/><path d="M8 21h8"/>',
+  "戦略・提案資料":'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/>',
+  "提案・資料作成":'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/>',
+  "広告運用・レポート":'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  "MEO":'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+  "採用":'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M17 8v6M14 11h6"/>',
+  "社内管理・通知":'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 20a1.9 1.9 0 0 0 3.4 0"/>',
+  "営業・顧客管理":'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/>',
+  "クライアント向けリード管理":'<path d="M4 4h16v4H4zM4 10h16v4H4zM4 16h10v4H4z"/>'
+};
+const ICON_DEF='<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>';
+const UI={search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',ext:'<path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',play:'<path d="M7 4l13 8-13 8z"/>',plus:'<path d="M12 5v14M5 12h14"/>',copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/>'};
+const PALETTE=[["#1d4ed8","#eaf0ff"],["#0f8a7e","#e4f5f2"],["#7c3aed","#f1eafe"],["#c2410c","#fdf0e7"],["#be185d","#fdebf3"],["#0e7490","#e3f4f8"],["#4d7c0f","#eef6e2"],["#334155","#eef1f5"]];
+const ORDER={system:["広告運用・レポート","営業・顧客管理","クライアント向けリード管理","採用","提案・資料作成"],skill:["クリエイティブ制作","戦略・提案資料","広告運用・レポート","MEO","採用","社内管理・通知"]};
+const STATUS=["稼働中","試作","保留中","停止中"];
+
+let S={token:localStorage.getItem(NS+"token")||"",me:null,members:[],items:[],tab:localStorage.getItem(NS+"tab")||"system",cat:"",q:"",showOff:false,loading:false};
+
+async function post(body){
+  if(MOCK) return mockPost(body);
+  let r;
+  try{r=await fetch(API_URL,{method:"POST",body:JSON.stringify(body),credentials:"omit",redirect:"follow"});}
+  catch(e){throw new Error("通信できませんでした。ネットワークを確認してください");}
+  return r.json();
+}
+async function api(name,...args){
+  const j=await post({action:"call",token:S.token,name,args});
+  if(!j.ok){if(j.auth){logout(true);}throw new Error(j.error||"エラーが発生しました");}
+  return j.data;
+}
+function logout(expired){if(S.token&&!expired)post({action:"logout",token:S.token});localStorage.removeItem(NS+"token");S.token="";S.me=null;renderLogin(expired?"ログインの有効期限が切れました。もう一度ログインしてください。":"");}
+// ---- モック（API_URL未設定のときだけ。画面確認用）
+function mockDb(){
+  let d=JSON.parse(localStorage.getItem(NS+"mock")||"null");
+  if(!d){d={items:(window.SEED||[]).map((t,i)=>Object.assign({id:"t"+String(i+1).padStart(3,"0"),updatedAt:"2026-12-03 13:00",updatedBy:"初期登録",visibility:""},t)),
+    members:[{email:"admin@exkey.jp",name:"管理者テスト",role:"admin",active:true,hasPassword:true},{email:"user-a@exkey.jp",name:"メンバーA",role:"member",active:true,hasPassword:false},{email:"user-b@exkey.jp",name:"メンバーB",role:"member",active:true,hasPassword:true}]};}
+  return d;
+}
+function mockPost(b){
+  const d=mockDb(),save=()=>localStorage.setItem(NS+"mock",JSON.stringify(d));
+  if(b.action==="login"){const em=String(b.email).trim().toLowerCase();let m=d.members.find(x=>x.email===em&&x.active);
+    if(!m&&/@exkey\.jp$/.test(em)){if(!b.name)return{ok:true,data:{needName:true}};m={email:em,name:b.name,role:"member",active:true,hasPassword:true};d.members.push(m);save();}
+    if(!m)return{ok:false,error:"メールアドレスかパスワードが違います"};localStorage.setItem(NS+"mockme",m.email);return{ok:true,data:{token:"mock",me:{email:m.email,name:m.name,admin:m.role==="admin"}}};}
+  if(b.action==="logout")return{ok:true};
+  const m=d.members.find(x=>x.email===localStorage.getItem(NS+"mockme"));if(!m)return{ok:false,auth:true};
+  const u={email:m.email,name:m.name,admin:m.role==="admin"};
+  const vis=t=>String(t.visibility||"").split(",").filter(Boolean);
+  const see=t=>u.admin||t.ownerId===u.email||!vis(t).length||vis(t).includes(u.email);
+  const can=t=>u.admin||(t.ownerId&&t.ownerId===u.email);
+  const now=new Date().toISOString().slice(0,16).replace("T"," ");
+  const [x,y]=b.args||[];
+  try{
+  switch(b.name){
+    case"load":return{ok:true,data:{me:u,items:d.items.filter(see).map(t=>Object.assign({},t,{canEdit:can(t)})),members:d.members.filter(x=>x.active).map(x=>({email:x.email,name:x.name}))}};
+    case"save":{let cur=x.id&&d.items.find(t=>t.id===x.id);if(cur&&!can(cur))throw new Error("編集できるのは作成者と管理者だけです");
+      const it=Object.assign({},x,{id:cur?cur.id:"t"+Math.random().toString(36).slice(2,10),ownerId:cur?cur.ownerId:u.email,updatedAt:now,updatedBy:u.name});
+      if(cur)d.items=d.items.map(t=>t.id===it.id?it:t);else d.items.push(it);save();return{ok:true,data:Object.assign({},it,{canEdit:true})};}
+    case"remove":d.items=d.items.filter(t=>t.id!==x);save();return{ok:true,data:true};
+    case"memberList":return{ok:true,data:d.members};
+    case"memberSave":{const e=String(x.email).trim().toLowerCase();const c=d.members.find(z=>z.email===e);if(c)Object.assign(c,{name:x.name,role:x.role,active:x.active!==false});else d.members.push({email:e,name:x.name,role:x.role,active:true,hasPassword:false});save();return{ok:true,data:d.members};}
+    case"memberReset":d.members.find(z=>z.email===x).hasPassword=false;save();return{ok:true,data:d.members};
+  }}catch(e){return{ok:false,error:e.message};}
+}
+function toast(m){const t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2200);}
+
+function catColor(type,cat){
+  const cats=categories(type);let i=cats.indexOf(cat);if(i<0)i=0;
+  const pal=PALETTE[(i+(type==="skill"?1:0))%PALETTE.length];return pal;
+}
+function categories(type){
+  const set=new Set(S.items.filter(x=>x.type===type).map(x=>x.category||"その他"));
+  const ord=ORDER[type].filter(c=>set.has(c));
+  [...set].filter(c=>!ord.includes(c)).sort().forEach(c=>ord.push(c));
+  return ord;
+}
+const isOff=t=>t.status==="停止中"||t.status==="保留中";
+
+function renderLogin(err){
+  $("#app").innerHTML=`<div class="login"><h1 style="margin:0;font-size:24px">ExKey ツール一覧</h1><p style="color:var(--sub);margin:6px 0 0;font-size:13px">会社のメールアドレス（@exkey.jp）でログインしてください。<br>はじめての人は、ここで決めたパスワード（8文字以上）がそのまま登録されます。</p>
+  <form id="lf"><input id="le" type="email" placeholder="メールアドレス" autocomplete="username" value="${esc(localStorage.getItem(NS+"email")||"")}" required><input id="lp" type="password" placeholder="パスワード" autocomplete="current-password" style="margin-top:0" required><input id="ln" placeholder="あなたの名前（例：山田太郎）" style="margin-top:0;display:none"><div class="err">${esc(err||"")}</div><button class="btn pri" style="width:100%;justify-content:center">ログイン</button></form>
+  <p style="color:var(--sub);font-size:12px;margin:14px 0 0">ログインできない・パスワードを忘れたときは管理者に連絡してください。</p></div>`;
+  $(localStorage.getItem(NS+"email")?"#lp":"#le").focus();
+  $("#lf").onsubmit=async e=>{e.preventDefault();const b=$("#lf .btn");b.disabled=true;b.textContent="確認中…";
+    try{const j=await post({action:"login",email:$("#le").value,password:$("#lp").value,name:$("#ln").value});if(!j.ok)throw new Error(j.error);
+      if(j.data.needName){$("#ln").style.display="";$("#ln").required=true;$("#ln").focus();$(".err").textContent="はじめての方です。名前を入れてもう一度「ログイン」を押してください";b.disabled=false;b.textContent="はじめる";return;}
+      S.token=j.data.token;localStorage.setItem(NS+"token",S.token);localStorage.setItem(NS+"email",$("#le").value.trim());await load();}
+    catch(er){$(".err").textContent=er.message;b.disabled=false;b.textContent="ログイン";}};
+}
+async function load(){S.loading=true;render();const d=await api("load");S.me=d.me;S.items=d.items;S.members=d.members;S.loading=false;render();}
+const visOf=t=>String(t.visibility||"").split(/[,\s、]+/).filter(x=>x&&x!=="all");
+const nameOf=e=>{const m=S.members.find(x=>x.email===e);return m?m.name:e;};
+function visLabel(t){const v=visOf(t);return v.length?"限定（"+v.map(nameOf).join("・")+"＋作成者）":"全員";}
+
+function render(){
+  const type=S.tab;
+  const q=S.q.toLowerCase();
+  const all=S.items.filter(x=>x.type===type);
+  const cats=categories(type);
+  if(S.cat&&!cats.includes(S.cat))S.cat="";
+  const hit=all.filter(t=>(S.showOff||!isOff(t))&&(!S.cat||(t.category||"その他")===S.cat)&&(!q||[t.name,t.summary,t.detail,t.category,t.skill,t.owner,t.location].join(" ").toLowerCase().includes(q)));
+  const nSys=S.items.filter(x=>x.type==="system").length,nSk=S.items.filter(x=>x.type==="skill").length;
+  const offN=all.filter(isOff).length;
+  let html=`<div class="wrap"><div class="user">${S.me?`<span>${esc(S.me.name)}${S.me.admin?"（管理者）":""}</span>${S.me.admin?`<button class="btn sm" id="mem">メンバー設定</button>`:""}<button class="btn sm" id="lo">ログアウト</button>`:""}</div><header><h1>ExKey ツール一覧</h1><p>ExKeyで作ったシステム・アプリ・スキルの置き場。カードを押すと、くわしい説明と起動ボタンが出ます。</p>
+  <div class="tabs"><button data-tab="system" class="${type==="system"?"on":""}">システム・アプリ<span class="n">${nSys}</span></button><button data-tab="skill" class="${type==="skill"?"on":""}">スキル<span class="n">${nSk}</span></button></div></header>
+  <div class="bar"><div class="search">${P(UI.search)}<input id="q" placeholder="名前・できること・作成者で探す" value="${esc(S.q)}"></div>
+  ${offN?`<label class="chk"><input type="checkbox" id="off" ${S.showOff?"checked":""}> 停止中・保留中も表示（${offN}）</label>`:""}
+  <button class="btn pri" id="add">${P(UI.plus).replace('<svg','<svg width="16" height="16" style="stroke:#fff"')}${type==="system"?"システム・アプリを追加":"スキルを追加"}</button></div>
+  <div class="chips"><button class="chip ${!S.cat?"on":""}" data-cat="">すべて</button>${cats.map(c=>`<button class="chip ${S.cat===c?"on":""}" data-cat="${esc(c)}">${esc(c)}</button>`).join("")}</div>`;
+  if(S.loading) html+=`<div class="empty">読み込み中…</div>`;
+  else if(!hit.length) html+=`<div class="empty">該当するものがありません</div>`;
+  let n=0;
+  cats.forEach(c=>{
+    const list=hit.filter(t=>(t.category||"その他")===c);if(!list.length)return;
+    const [col,bg]=catColor(type,c);const ic=ICONS[c]||ICON_DEF;
+    html+=`<section class="cat"><div class="cathead"><div class="ic" style="background:${col}">${P(ic)}</div><h2>${esc(c)}</h2><span class="cnt">${list.length}件</span></div><div class="grid">`;
+    list.forEach(t=>{n++;
+      const st=t.status||"稼働中";
+      html+=`<div class="card ${isOff(t)?"off":""}" data-id="${esc(t.id)}" style="--c:${col};--cbg:${bg}">
+        <div class="top"><div class="num">${n}</div><div class="art">${P(ic)}</div></div>
+        <h3>${esc(t.name)}</h3><div class="sum">${esc(t.summary)}</div><div class="dots"></div>
+        <div class="meta">${st!=="稼働中"?`<span class="tag st">${esc(st)}</span>`:""}${t.schedule?`<span class="tag auto">自動：${esc(t.schedule)}</span>`:""}${visOf(t).length?`<span class="tag lock">🔒 限定公開</span>`:""}${t.owner?`<span class="tag">作成 ${esc(t.owner)}</span>`:""}
+        <span class="act">${launchBtn(t,true)}</span></div></div>`;
+    });
+    html+=`</div></section>`;
+  });
+  html+=`<div class="foot">データはGoogleスプレッドシートに保存されています。ほかのPCで作ったものも「追加」から登録できます。</div></div>`;
+  $("#app").innerHTML=html;
+  document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{S.tab=b.dataset.tab;S.cat="";localStorage.setItem(NS+"tab",S.tab);render();});
+  document.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{S.cat=b.dataset.cat;render();});
+  const qi=$("#q");qi.oninput=()=>{S.q=qi.value;const p=qi.selectionStart;render();const n2=$("#q");n2.focus();n2.setSelectionRange(p,p);};
+  if($("#off"))$("#off").onchange=e=>{S.showOff=e.target.checked;render();};
+  $("#add").onclick=()=>openForm({type:S.tab,category:S.cat});
+  if($("#lo"))$("#lo").onclick=()=>logout(false);
+  if($("#mem"))$("#mem").onclick=openMembers;
+  document.querySelectorAll(".card").forEach(c=>c.onclick=e=>{if(e.target.closest("a,button"))return;openDetail(c.dataset.id);});
+  document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=e=>{e.stopPropagation();copyPrompt(b.dataset.copy);});
+}
+
+function skillPrompt(t){
+  const k=t.skill?`（${t.skill}）`:"";
+  return `「${t.name}」スキル${k}を使って作業したいです。進め方を教えてください。`;
+}
+function claudeUrl(t){return "claude://code/new?q="+encodeURIComponent(skillPrompt(t));}
+function launchBtn(t,small){
+  const cls="btn"+(small?" sm":"");
+  if(t.type==="system"){
+    if(!t.url) return "";
+    const u=/^https?:\/\//.test(t.url)?t.url:"";
+    return u?`<a class="${cls}" href="${esc(u)}" target="_blank" rel="noopener">${P(UI.ext).replace('<svg','<svg width="14" height="14"')}開く</a>`:"";
+  }
+  return `<a class="${cls}" href="${esc(claudeUrl(t))}">${P(UI.play).replace('<svg','<svg width="13" height="13"')}Claudeで起動</a>`;
+}
+async function copyPrompt(id){
+  const t=S.items.find(x=>x.id===id);if(!t)return;
+  const s=skillPrompt(t);
+  try{await navigator.clipboard.writeText(s);toast("起動文をコピーしました。Claudeに貼り付けて送信してください");}
+  catch(e){prompt("この文をコピーしてClaudeに貼り付けてください",s);}
+}
+
+function closeModal(){const o=$(".ov");if(o)o.remove();}
+function modal(inner){closeModal();const o=document.createElement("div");o.className="ov";o.innerHTML=`<div class="modal">${inner}</div>`;o.onclick=e=>{if(e.target===o)closeModal();};document.body.appendChild(o);return o;}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal();});
+
+function openDetail(id){
+  const t=S.items.find(x=>x.id===id);if(!t)return;
+  const [col]=catColor(t.type,t.category||"その他");
+  const isSk=t.type==="skill";
+  const rows=[["カテゴリ",t.category],["状態",t.status||"稼働中"],["自動実行",t.schedule],isSk?["スキル名",t.skill]:["URL",t.url],["作成者",t.owner],["公開範囲",visLabel(t)],["置き場",t.location],["使う人",t.audience],["最終更新",(t.updatedAt||"")+(t.updatedBy?"（"+t.updatedBy+"）":"")]].filter(r=>r[1]);
+  let launch="";
+  if(isSk){
+    launch=`<div class="box"><b>Claudeで起動する</b>「Claudeで起動」を押すと、Claudeアプリ（Code）が新しいセッションで開き、下の文が入った状態になります。そのまま送信してください。<div class="prompt">${esc(skillPrompt(t))}</div><div class="row">${launchBtn(t)}<button class="btn" data-copy="${esc(t.id)}">${P(UI.copy).replace('<svg','<svg width="14" height="14"')}起動文をコピー</button></div></div>
+    <div class="box"><b>導入方法（まだ入っていない人）</b>${esc(t.install||"未記入。作成者に聞いてください。")}</div>`;
+  }else if(t.url){
+    launch=`<div class="row" style="margin:14px 0">${launchBtn(t)}</div>`;
+    if(!/^https?:\/\//.test(t.url)) launch=`<div class="box"><b>起動方法</b>${esc(t.url)}</div>`;
+  }
+  const o=modal(`<div style="color:${col};font-weight:700;font-size:13px">${esc(t.category||"")}</div><h2>${esc(t.name)}</h2><p class="lead">${esc(t.summary)}</p>
+    ${t.detail?`<div style="white-space:pre-wrap">${esc(t.detail)}</div>`:""}
+    ${launch}
+    <dl class="kv">${rows.map(r=>`<dt>${esc(r[0])}</dt><dd>${/^https?:\/\//.test(r[1])?`<a href="${esc(r[1])}" target="_blank" rel="noopener">${esc(r[1])}</a>`:esc(r[1])}</dd>`).join("")}</dl>
+    <div class="row end">${t.canEdit?`<button class="btn danger" id="del">削除</button>`:`<span style="color:var(--sub);font-size:12px">編集・削除は作成者と管理者だけができます</span>`}<span style="flex:1"></span><button class="btn" id="cl">閉じる</button>${t.canEdit?`<button class="btn pri" id="ed">編集</button>`:""}</div>`);
+  $("#cl",o).onclick=closeModal;
+  if(!t.canEdit){$("#cl",o).onclick=closeModal;o.querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>copyPrompt(b.dataset.copy));return;}
+  $("#ed",o).onclick=()=>openForm(t);
+  o.querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>copyPrompt(b.dataset.copy));
+  $("#del",o).onclick=async()=>{if(!confirm(`「${t.name}」を一覧から削除します。よろしいですか？\n（システムやスキル自体は消えません）`))return;
+    try{await api("remove",t.id);S.items=S.items.filter(x=>x.id!==t.id);closeModal();render();toast("削除しました");}catch(e){alert(e.message);}};
+}
+
+function openForm(t){
+  t=Object.assign({type:S.tab,status:"稼働中",owner:S.me?S.me.name:""},t);
+  const vis=visOf(t);const others=S.members.filter(m=>m.email!==(t.ownerId||S.me.email));
+  const catOpts=type=>categories(type).map(c=>`<option value="${esc(c)}">`).join("");
+  const f=v=>esc(t[v]||"");
+  const o=modal(`<h2>${t.id?"編集する":"追加する"}</h2><p class="lead">ほかのPCで作ったもの・ほかの人が作ったものもここから登録できます。</p>
+  <form id="ff">
+   <label>種類</label><div class="seg"><label class="${t.type==="system"?"on":""}"><input type="radio" name="type" value="system" ${t.type==="system"?"checked":""}>システム・アプリ</label><label class="${t.type==="skill"?"on":""}"><input type="radio" name="type" value="skill" ${t.type==="skill"?"checked":""}>スキル</label></div>
+   <label>カテゴリ<small>既存から選ぶか、新しく入力（似たものはまとめてください）</small></label><input name="category" list="cl" value="${f("category")}" required><datalist id="cl">${catOpts(t.type)}</datalist>
+   <label>名前</label><input name="name" value="${f("name")}" required placeholder="例：バナー自動制作">
+   <label>何ができるか<small>カードに出る1〜2文</small></label><textarea name="summary" required placeholder="例：Meta用の静止画バナーを、参考選定→生成→AI採点まで自動で作る">${f("summary")}</textarea>
+   <label>くわしい説明<small>任意</small></label><textarea name="detail">${f("detail")}</textarea>
+   <div data-for="system"><label>開くURL・起動方法<small>URLなら「開く」ボタンになります</small></label><input name="url" value="${f("url")}" placeholder="https://…"></div>
+   <div data-for="skill"><label>スキル名<small>フォルダ名・呼び出し名（例：creative-banner-auto）</small></label><input name="skill" value="${f("skill")}">
+   <label>導入方法<small>ほかの人が使うには</small></label><textarea name="install" placeholder="例：GitHub ad282/xxx からプラグインとして入れる／作成者にフォルダをもらう">${f("install")}</textarea></div>
+   <div class="two"><div><label>作成者</label><input name="owner" value="${f("owner")}"></div><div><label>置き場<small>作ったPC・場所</small></label><input name="location" value="${f("location")}" placeholder="例：自分のPC／GAS（ad@）"></div></div>
+   <div class="two"><div><label>使う人</label><input name="audience" value="${f("audience")}" placeholder="例：全員／運用担当"></div><div><label>状態</label><select name="status">${STATUS.map(s=>`<option ${t.status===s?"selected":""}>${s}</option>`).join("")}</select></div></div>
+   <label>自動実行<small>定期的に動くなら（任意）</small></label><input name="schedule" value="${f("schedule")}" placeholder="例：毎朝8時">
+   <label>公開範囲<small>だれがこの一覧で見られるか（作成者と管理者はいつでも見られます）</small></label>
+   <div class="seg vis"><label class="${vis.length?"":"on"}"><input type="radio" name="vmode" value="all" ${vis.length?"":"checked"}>全員</label><label class="${vis.length?"on":""}"><input type="radio" name="vmode" value="some" ${vis.length?"checked":""}>指定した人だけ</label></div>
+   <div class="mlist" id="ml" style="${vis.length?"":"display:none"}">${others.length?others.map(m=>`<label><input type="checkbox" value="${esc(m.email)}" ${vis.includes(m.email)?"checked":""}>${esc(m.name)}<span style="color:var(--sub);font-size:12px">${esc(m.email)}</span></label>`).join(""):`<span style="color:var(--sub)">ほかのメンバーがまだ登録されていません</span>`}</div>
+   <div class="err" id="fe"></div>
+   <div class="row end"><button type="button" class="btn" id="cc">キャンセル</button><button class="btn pri">保存</button></div>
+  </form>`);
+  const form=$("#ff",o);
+  const sync=()=>{const ty=form.type.value;$("#ml",o).style.display=form.vmode.value==="some"?"":"none";form.querySelectorAll("[data-for]").forEach(d=>d.style.display=d.dataset.for===ty?"":"none");form.querySelectorAll(".seg label").forEach(l=>l.classList.toggle("on",l.querySelector("input").checked));$("#cl",o).innerHTML=catOpts(ty);};
+  form.querySelectorAll("input[name=type],input[name=vmode]").forEach(r=>r.onchange=sync);sync();
+  $("#cc",o).onclick=closeModal;
+  form.onsubmit=async e=>{e.preventDefault();
+    const it={id:t.id||""};["type","category","name","summary","detail","url","skill","install","owner","location","audience","status","schedule"].forEach(k=>it[k]=(form[k].value||"").trim());
+    if(it.type==="system"){it.skill="";it.install="";}else{it.url="";}
+    it.visibility=form.vmode.value==="some"?[...o.querySelectorAll("#ml input:checked")].map(c=>c.value).join(","):"";
+    if(form.vmode.value==="some"&&!it.visibility&&!confirm("だれも選ばれていません。作成者と管理者だけが見られる状態で保存しますか？"))return;
+    const b=form.querySelector(".btn.pri");b.disabled=true;b.textContent="保存中…";
+    try{const saved=await api("save",it);
+      const i=S.items.findIndex(x=>x.id===saved.id);if(i>=0)S.items[i]=saved;else S.items.push(saved);
+      S.tab=it.type;closeModal();render();toast("保存しました");}
+    catch(er){$("#fe",o).textContent=er.message;b.disabled=false;b.textContent="保存";}};
+}
+
+async function openMembers(){
+  const o=modal(`<h2>メンバー設定</h2><p class="lead">@exkey.jp の人は登録なしで自分で始められます（ここに自動で追加されます）。それ以外の人を入れるときや、権限の変更・停止・パスワードのリセットはここで行います。</p><div id="mb">読み込み中…</div>
+  <form id="mf" style="margin-top:14px"><b>メンバーを追加・変更</b><div class="two"><div><label>メールアドレス</label><input name="email" type="email" required></div><div><label>名前</label><input name="name" required></div></div>
+  <div class="two"><div><label>権限</label><select name="role"><option value="member">メンバー</option><option value="admin">管理者（全件の閲覧・編集）</option></select></div><div><label>状態</label><select name="active"><option value="1">ログインできる</option><option value="0">停止</option></select></div></div>
+  <div class="err" id="me2"></div><div class="row end"><button type="button" class="btn" id="mc">閉じる</button><button class="btn pri">保存</button></div></form>`);
+  const draw=list=>{$("#mb",o).innerHTML=`<table class="mt"><tr><th>名前</th><th>メール</th><th>権限</th><th>パスワード</th><th></th></tr>${list.map(m=>`<tr style="${m.active?"":"opacity:.5"}"><td>${esc(m.name)}</td><td>${esc(m.email)}</td><td>${m.role==="admin"?"管理者":"メンバー"}${m.active?"":"（停止）"}</td><td>${m.hasPassword?"設定済み":"未設定"}</td><td style="white-space:nowrap"><button class="btn sm" data-ed="${esc(m.email)}">変更</button> ${m.hasPassword?`<button class="btn sm" data-rs="${esc(m.email)}">リセット</button>`:""}</td></tr>`).join("")}</table>`;
+    o.querySelectorAll("[data-ed]").forEach(b=>b.onclick=()=>{const m=list.find(x=>x.email===b.dataset.ed);const f=$("#mf",o);f.email.value=m.email;f.name.value=m.name;f.role.value=m.role==="admin"?"admin":"member";f.active.value=m.active?"1":"0";f.name.focus();});
+    o.querySelectorAll("[data-rs]").forEach(b=>b.onclick=async()=>{if(!confirm(b.dataset.rs+" のパスワードをリセットします。次のログインで本人が決め直します。"))return;try{draw(await api("memberReset",b.dataset.rs));toast("リセットしました");}catch(e){alert(e.message);}});};
+  try{draw(await api("memberList"));}catch(e){$("#mb",o).textContent=e.message;}
+  $("#mc",o).onclick=closeModal;
+  $("#mf",o).onsubmit=async e=>{e.preventDefault();const f=e.target;
+    try{draw(await api("memberSave",{email:f.email.value,name:f.name.value,role:f.role.value,active:f.active.value==="1"}));f.reset();$("#me2",o).textContent="";toast("保存しました");
+      const d=await api("load");S.members=d.members;}catch(er){$("#me2",o).textContent=er.message;}};
+}
+
+(async function init(){
+  if(!MOCK&&!S.token){renderLogin();return;}
+  if(MOCK&&!localStorage.getItem(NS+"mockme")){renderLogin();return;}
+  try{await load();}
+  catch(e){S.loading=false;if(S.token)renderLogin(e.message);}
+})();
+</script>
+</body>
+</html>
